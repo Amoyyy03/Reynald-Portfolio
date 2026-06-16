@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reynald Lim | Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0f2d4a;
+  --blue:#1a5e8a;
+  --sky:#3b8ec4;
+  --pale:#e8f4fd;
+  --white:#ffffff;
+  --offwhite:#f7f9fc;
+  --text:#1a2e3d;
+  --muted:#5a7184;
+  --border:#d1e3f0;
+  --accent:#f0a500;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--offwhite);color:var(--text);line-height:1.6}
+
+/* NAV */
+nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;height:60px}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--white);letter-spacing:0.02em}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+
+/* HERO */
+.hero{background:var(--navy);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 120%,rgba(58,142,196,0.25),transparent);pointer-events:none}
+.hero-tag{display:inline-block;background:rgba(58,142,196,0.2);color:#7cc8f0;font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:0.35rem 1rem;border-radius:2rem;margin-bottom:1.5rem;border:1px solid rgba(124,200,240,0.25)}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,6vw,4.5rem);color:var(--white);line-height:1.1;margin-bottom:1rem}
+.hero h1 em{font-style:italic;color:#7cc8f0}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,0.6);max-width:520px;margin:0 auto 2.5rem;font-weight:300}
+.hero-cta{display:inline-flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--accent);color:var(--navy);padding:0.75rem 2rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.9rem;transition:opacity 0.2s}
+.btn-primary:hover{opacity:0.9}
+.btn-outline{border:1.5px solid rgba(255,255,255,0.3);color:var(--white);padding:0.75rem 2rem;border-radius:0.5rem;text-decoration:none;font-weight:500;font-size:0.9rem;transition:border-color 0.2s}
+.btn-outline:hover{border-color:rgba(255,255,255,0.7)}
+
+/* AVAILABILITY BADGE */
+.avail{display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:2.5rem;font-size:0.82rem;color:rgba(255,255,255,0.5)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* SECTIONS */
+section{padding:4rem 2rem}
+.container{max-width:960px;margin:0 auto}
+.section-label{font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--sky);margin-bottom:0.5rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3vw,2.4rem);color:var(--navy);line-height:1.2;margin-bottom:1rem}
+.section-desc{color:var(--muted);max-width:560px;font-size:0.95rem}
+
+/* ABOUT */
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2.5rem}
+@media(max-width:640px){.about-grid{grid-template-columns:1fr}}
+.about-card{background:var(--pale);border:1px solid var(--border);border-radius:1rem;padding:1.5rem}
+.about-card h3{font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--sky);margin-bottom:1rem}
+.stat-list{display:flex;flex-direction:column;gap:0.75rem}
+.stat-item{display:flex;justify-content:space-between;align-items:center;font-size:0.9rem}
+.stat-item span:first-child{color:var(--muted)}
+.stat-item span:last-child{font-weight:600;color:var(--navy)}
+
+/* SERVICES */
+.services{background:var(--offwhite)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-top:2.5rem}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;transition:transform 0.2s,box-shadow 0.2s}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(15,45,74,0.08)}
+.service-icon{width:44px;height:44px;background:var(--pale);border-radius:0.75rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.3rem}
+.service-card h3{font-size:0.95rem;font-weight:600;color:var(--navy);margin-bottom:0.4rem}
+.service-card p{font-size:0.83rem;color:var(--muted);line-height:1.5}
+
+/* TOOLS */
+.tools{background:var(--white)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2.5rem}
+.tool-group{border:1px solid var(--border);border-radius:1rem;padding:1.25rem 1.5rem}
+.tool-group h3{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--sky);margin-bottom:0.75rem}
+.tool-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tag{background:var(--pale);color:var(--navy);font-size:0.78rem;font-weight:500;padding:0.3rem 0.7rem;border-radius:2rem;border:1px solid var(--border)}
+
+/* EXPERIENCE */
+.experience{background:var(--offwhite)}
+.exp-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.exp-card{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--sky);border-radius:0.75rem;padding:1.5rem}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem}
+.exp-title{font-weight:600;color:var(--navy);font-size:1rem}
+.exp-date{font-size:0.8rem;background:var(--pale);color:var(--sky);padding:0.25rem 0.7rem;border-radius:2rem;font-weight:500;white-space:nowrap}
+.exp-company{font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
+.exp-bullets li{font-size:0.875rem;color:var(--text);padding-left:1.2rem;position:relative;line-height:1.5}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--sky);font-size:0.75rem;top:0.15rem}
+
+/* REMOTE */
+.remote{background:var(--navy)}
+.remote .section-label{color:#7cc8f0}
+.remote .section-title{color:var(--white)}
+.remote .section-desc{color:rgba(255,255,255,0.55)}
+.remote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2.5rem}
+.remote-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:1rem;padding:1.25rem}
+.remote-card h3{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#7cc8f0;margin-bottom:0.5rem}
+.remote-card p{font-size:0.875rem;color:rgba(255,255,255,0.75);line-height:1.5}
+
+/* CONTACT */
+.contact{background:var(--white);text-align:center}
+.contact-box{background:var(--pale);border:1px solid var(--border);border-radius:1.5rem;padding:3rem 2rem;max-width:600px;margin:2.5rem auto 0}
+.contact-links{display:flex;flex-direction:column;gap:0.75rem;margin-top:1.5rem}
+.contact-link{display:flex;align-items:center;gap:0.75rem;background:var(--white);border:1px solid var(--border);border-radius:0.75rem;padding:0.85rem 1.25rem;text-decoration:none;color:var(--text);font-size:0.9rem;transition:border-color 0.2s}
+.contact-link:hover{border-color:var(--sky)}
+.contact-link-icon{width:36px;height:36px;border-radius:0.5rem;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-link span{font-weight:500}
+.contact-link small{color:var(--muted);font-size:0.8rem;margin-left:auto}
+
+/* FOOTER */
+footer{background:var(--navy);text-align:center;padding:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.35)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Reynald Lim</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Open to Work · Remote · Full-Time</div>
+  <h1>Your next<br/><em>Virtual Assistant</em></h1>
+  <p class="hero-sub">Detail-oriented admin support professional based in the Philippines — organized, tech-savvy, and ready to help you stay on top of everything.</p>
+  <div class="hero-cta">
+    <a href="mailto:reynaldlimforva@gmail.com" class="btn-primary">Hire Me</a>
+    <a href="https://www.linkedin.com/in/reynald-lim-b28467400" target="_blank" class="btn-outline">View LinkedIn</a>
+  </div>
+  <div class="avail"><span class="dot"></span> Available for immediate start</div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Admin support you can actually rely on</h2>
+    <p class="section-desc">I'm Reynald, an entry-level Virtual Assistant from Northern Samar, Philippines. I have hands-on experience running day-to-day admin operations, managing data, and coordinating with customers — all while studying Business Economics at the University of Eastern Philippines.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Quick Facts</h3>
+        <div class="stat-list">
+          <div class="stat-item"><span>Location</span><span>Northern Samar, Philippines</span></div>
+          <div class="stat-item"><span>Time Zone</span><span>PST (UTC+8)</span></div>
+          <div class="stat-item"><span>Availability</span><span>Full-Time</span></div>
+          <div class="stat-item"><span>English Level</span><span>Conversational</span></div>
+          <div class="stat-item"><span>Shift Flexibility</span><span>AU / UK / US Graveyard</span></div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>Education</h3>
+        <div class="stat-list">
+          <div class="stat-item"><span>Degree</span><span>BS Business Administration</span></div>
+          <div class="stat-item"><span>Major</span><span>Business Economics</span></div>
+          <div class="stat-item"><span>School</span><span>Univ. of Eastern Philippines</span></div>
+          <div class="stat-item"><span>Graduation</span><span>Expected July 2027</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-label">What I Offer</div>
+    <h2 class="section-title">Services I can do for you</h2>
+    <p class="section-desc">As an entry-level VA, I focus on core admin tasks that save you time and keep your business organized.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📧</div>
+        <h3>Email Management</h3>
+        <p>Inbox organization, drafting replies, and flagging priority messages so nothing falls through the cracks.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Data Entry & Reporting</h3>
+        <p>Accurate data consolidation, spreadsheet management, and monthly reports using Microsoft Excel and Google Sheets.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📁</div>
+        <h3>Admin Support</h3>
+        <p>File organization, document preparation, scheduling assistance, and general operational support.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗓️</div>
+        <h3>Calendar Coordination</h3>
+        <p>Managing appointments, setting up meetings on Zoom or Google Meet, and keeping your schedule conflict-free.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>Inventory Tracking</h3>
+        <p>Stock monitoring, order verification, and maintaining accurate inventory records for your business.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>AI-Assisted Tasks</h3>
+        <p>Using ChatGPT and Grammarly to help draft content, proofread documents, and speed up repetitive tasks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tools" id="tools">
+  <div class="container">
+    <div class="section-label">Tech Stack</div>
+    <h2 class="section-title">Tools I work with</h2>
+    <div class="tools-grid">
+      <div class="tool-group">
+        <h3>Productivity & Admin</h3>
+        <div class="tool-tags">
+          <span class="tag">Google Docs</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Google Drive</span>
+          <span class="tag">Google Calendar</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Microsoft Word</span>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>Communication</h3>
+        <div class="tool-tags">
+          <span class="tag">Zoom</span>
+          <span class="tag">Google Meet</span>
+          <span class="tag">Slack</span>
+          <span class="tag">Discord</span>
+          <span class="tag">Gmail</span>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>Project Management</h3>
+        <div class="tool-tags">
+          <span class="tag">Notion</span>
+          <span class="tag">Trello</span>
+          <span class="tag">Asana</span>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>AI & Automation</h3>
+        <div class="tool-tags">
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Grammarly</span>
+          <span class="tag">Gemini</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Where I've applied my skills</h2>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Administrative & Retail Assistant</div>
+          <div class="exp-date">2026 – Present</div>
+        </div>
+        <div class="exp-company">Family-Owned Business · San Roque, Northern Samar</div>
+        <ul class="exp-bullets">
+          <li>Managed daily retail operations serving 50–150 customers weekly with consistent efficiency</li>
+          <li>Verified incoming deliveries against supplier invoices, maintaining inventory accuracy before payment processing</li>
+          <li>Implemented FIFO inventory system, improving stock rotation and reducing spoilage</li>
+          <li>Applied dynamic pricing based on supplier changes and market trends to maintain profitability</li>
+          <li>Handled customer inquiries and resolved concerns to maintain a positive experience</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Administrative & Data Assistant</div>
+          <div class="exp-date">2026 – Present</div>
+        </div>
+        <div class="exp-company">Water Refilling Station · San Roque, Northern Samar</div>
+        <ul class="exp-bullets">
+          <li>Consolidated monthly sales records in Microsoft Excel tracking walk-in and delivery revenue</li>
+          <li>Monitored operational expenses including utilities to support cost analysis and budgeting</li>
+          <li>Performed data audits by cross-referencing manual logs with digital records, maintaining data integrity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="remote" id="remote">
+  <div class="container">
+    <div class="section-label">Remote Setup</div>
+    <h2 class="section-title">Built for remote work</h2>
+    <p class="section-desc">My home setup is reliable and ready for full-time remote work across multiple time zones.</p>
+    <div class="remote-grid">
+      <div class="remote-card">
+        <h3>Internet</h3>
+        <p>Primary: 10–50 Mbps broadband<br/>Backup: Mobile data hotspot</p>
+      </div>
+      <div class="remote-card">
+        <h3>Equipment</h3>
+        <p>AMD Ryzen 5 5600G<br/>MSI B450M Pro Max II<br/>16GB RAM · 1TB Storage</p>
+      </div>
+      <div class="remote-card">
+        <h3>Workspace</h3>
+        <p>Dedicated home office<br/>Quiet environment<br/>Professional setup</p>
+      </div>
+      <div class="remote-card">
+        <h3>Availability</h3>
+        <p>Full-time · Flexible hours<br/>AU (AEST) · UK (GMT)<br/>US graveyard shift (EST/PST)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's work together</h2>
+    <p class="section-desc" style="margin:0 auto">I'm actively looking for my first VA/EA role. If you need reliable admin support, I'd love to hear from you.</p>
+    <div class="contact-box">
+      <div class="contact-links">
+        <a href="mailto:reynaldlimforva@gmail.com" class="contact-link">
+          <div class="contact-link-icon" style="background:#e8f4fd;font-size:1.1rem">📧</div>
+          <span>reynaldlimforva@gmail.com</span>
+          <small>Email</small>
+        </a>
+        <a href="tel:+639525616822" class="contact-link">
+          <div class="contact-link-icon" style="background:#e8f4fd;font-size:1.1rem">📱</div>
+          <span>+63 952 561 6822</span>
+          <small>WhatsApp / Call</small>
+        </a>
+        <a href="https://www.linkedin.com/in/reynald-lim-b28467400" target="_blank" class="contact-link">
+          <div class="contact-link-icon" style="background:#e8f4fd;font-size:1.1rem">💼</div>
+          <span>linkedin.com/in/reynald-lim-b28467400</span>
+          <small>LinkedIn</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Reynald Lim · Virtual Assistant · San Roque, Northern Samar, Philippines</p>
+</footer>
+
+</body>
+</html>
